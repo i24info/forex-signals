@@ -10,7 +10,7 @@ function near(float $a, float $b, float $eps = 1e-9): bool { return abs($a - $b)
 
 // --- ECB parsing (real 90-day file if present, else a fixture)
 $xml = is_file(__DIR__ . '/../h90.xml') ? file_get_contents(__DIR__ . '/../h90.xml')
-    : "<Cube><Cube time='2026-12-23'><Cube currency='USD' rate='1.0678'/><Cube currency='JPY' rate='172.73'/></Cube><Cube time='2026-12-22'><Cube currency='USD' rate='1.069'/><Cube currency='JPY' rate='172.84'/></Cube></Cube>";
+    : "<Cube><Cube time='2026-12-23'><Cube currency='USD' rate='1.0678'/><Cube currency='JPY' rate='172.73'/><Cube currency='GBP' rate='0.83120'/></Cube><Cube time='2026-12-22'><Cube currency='USD' rate='1.069'/><Cube currency='JPY' rate='172.84'/><Cube currency='GBP' rate='0.83050'/></Cube></Cube>";
 $h = ForexSignalsV1::parseEcb($xml);
 check('ecb parse returns days', count($h) >= 2);
 $ds = array_keys($h);

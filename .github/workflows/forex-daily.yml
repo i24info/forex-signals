@@ -1,0 +1,30 @@
+name: forex-daily
+on:
+  schedule:
+    - cron: '30 16 * * 1-5'   # 16:30 UTC, after the ECB publishes reference rates (~16:00 CET)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: php tests/run_tests.php
+      - name: Update simulation
+        run: |
+          if [ -f state/state.json ]; then
+            php bin/forex_signals.php --state="$PWD/state/state.json"
+          else
+            php bin/forex_signals.php --state="$PWD/state/state.json" --init
+          fi
+      - name: Commit state
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add state/state.json
+          git diff --cached --quiet || git commit -m "forex: update simulation state"
+          git push

@@ -1,0 +1,10 @@
+preview/
+backup-before/
+remote/
+localstate/
+*.xml
+fv2.json
+hist.json
+shot*.png
+inspect.php
+deploy/

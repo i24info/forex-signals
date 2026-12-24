@@ -1,0 +1,29 @@
+/* Forex paper-trading monitor: compact, uses admin shell styles. CSP: no inline styles. */
+.fx-page .fx-strip{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#475569;margin:0 0 12px}
+.fx-page .fx-strip b{color:#0f172a;font-weight:600}
+.fx-note{border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13px;border:1px solid #e5e7eb;background:#f8fafc}
+.fx-warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.fx-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.fx-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 14px}
+.fx-card h3{margin:0 0 8px;font-size:14px;color:#334155}
+.fx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}
+.fx-kpis div{background:#f8fafc;border-radius:8px;padding:6px 8px;min-width:0}
+.fx-kpis dt{font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-kpis dd{margin:2px 0 0;font-size:17px;font-weight:800;color:#0f172a}
+.fx-sec{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.fx-sec h2{margin:0 0 8px;font-size:15px}
+.fx-det>summary{cursor:pointer;font-weight:600;font-size:14px;color:#334155}
+.fx-det[open]>summary{margin-bottom:8px}
+.fx-scroll{overflow-x:auto}
+.fx-table{width:100%;border-collapse:collapse;font-size:13px}
+.fx-table th,.fx-table td{padding:5px 6px;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap}
+.fx-table th:first-child,.fx-table td:first-child{text-align:left}
+.fx-table th{font-size:12px;color:#64748b;font-weight:600;white-space:normal;line-height:1.2}
+.fx-table td:nth-child(6){white-space:normal;min-width:120px}
+.fx-sig{display:inline-block;padding:1px 7px;border-radius:7px;font-size:12px;font-weight:600}
+.fx-buy{background:#ecfdf5;color:#065f46}.fx-sell{background:#fef2f2;color:#991b1b}.fx-flat{background:#f1f5f9;color:#475569}
+.fx-pos{color:#047857}.fx-neg{color:#b91c1c}
+.fx-muted{color:#64748b;font-size:13px;margin:0}
+.fx-runs{margin:0;padding-left:18px;font-size:13px;color:#334155}
+.fx-help p{margin:0 0 6px;font-size:13px;color:#334155;line-height:1.45}
+@media (max-width:800px){.fx-cards{grid-template-columns:1fr}.fx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

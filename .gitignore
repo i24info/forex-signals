@@ -8,3 +8,6 @@ hist.json
 shot*.png
 inspect.php
 deploy/
+
+# Runtime paper state of the RoboForex strategies stays out of git.
+storage/private/

@@ -21,7 +21,18 @@ USDRUB and USDINR are not available as live candles in this public feed.
 
 `src/ForexSignalsV1.php` is the older daily ECB simulation and is unchanged.
 
-Run: `php bin/forex_robo.php`
-State is written under `storage/private/forex/` and is gitignored. Do not commit it.
+The separate GitHub Actions schedule that stepped «Повернення до середнього на кросах» every 15 minutes, and its runner `bin/forex_robo.php`, are removed. The strategy itself stays in `api/src/ForexBasketV1.php`: the portal cron `api/cron/forex.php` still runs it on bets.pp.ua.
 
-GitHub Actions schedule is every 15 minutes at best, and scheduled runs can be delayed. The portal cron remains the live calculator. A separate Actions state would be a second simulation, not the portal balances.
+Runtime state stays under `storage/private/forex/` and is gitignored. Do not commit it.
+
+## Where BETS gets RoboForex prices
+
+bets.pp.ua reads RoboForex directly. The admin price endpoint `portal-admin/forex_prices.php` requests `https://price.rbtech.pro/prime/md` and caches the result for 25 seconds; the open Forex page asks that endpoint every 30 seconds. The strategy cron reads RoboForex candles itself.
+
+GitHub is not a timely price source for BETS:
+
+- A scheduled workflow cannot run more often than every 5 minutes, and GitHub may delay or skip scheduled runs.
+- A file committed to the repository stays unchanged until a workflow writes it again, and `raw.githubusercontent.com` caches responses.
+- The portal does not read this repository.
+
+So this repository stores the code. It does not publish live quotes.
